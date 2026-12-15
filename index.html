@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EA Due Diligence: check the evidence before you buy an Expert Advisor</title>
+<meta name="description" content="Windows app that checks an MT5 Expert Advisor's backtest report, source code and seller claims, and shows what the evidence does and does not support. Not investment advice.">
+<meta name="claude:search" content="Landing page draft for a Windows desktop tool that audits MetaTrader 5 Expert Advisor backtest reports, source code and seller claims before purchase. It shows a sample decision brief, how the audit works, pricing with a free one-analysis trial, an FAQ, and draft terms and risk disclaimer. Dark navy software marketing site with a report mock-up.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;800&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1433;--bg2:#111c45;--panel:#16235a;--ink:#eef1fb;--mute:#aab4d6;--line:#26346f;--blue:#3b4fd8;--teal:#4fc1c6;--yel:#f7e463;--red:#e8452c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.08;margin:0 0 .5em}
+h1{font-size:clamp(34px,5vw,52px);font-weight:800}
+h2{font-size:clamp(28px,3.6vw,40px);font-weight:800}
+h3{font-size:19px;font-weight:600}
+p{margin:0 0 1em;max-width:68ch}
+a{color:var(--teal)}
+.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.alt{background:var(--bg2)}
+.lead{font-size:clamp(17px,1.6vw,19px);color:var(--mute)}
+.small{font-size:13px;color:var(--mute)}
+nav{position:sticky;top:0;z-index:5;background:rgba(11,20,51,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding-inline:max(5vw,16px)}
+nav .in{display:flex;align-items:center;gap:20px;min-height:60px;flex-wrap:wrap}
+.logo{font:800 18px "Red Hat Display",sans-serif;color:var(--ink);text-decoration:none;display:flex;gap:10px;align-items:center;margin-inline-end:auto}
+nav .links{display:flex;gap:18px;flex-wrap:wrap}
+nav .links a{color:var(--mute);text-decoration:none;font-weight:500}
+nav .links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:8px;background:var(--yel);color:#0b1433;font-weight:700;text-decoration:none;border:0;cursor:pointer;font-size:16px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,4vw,56px);align-items:center}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0 12px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+/* report mock-up */
+.doc{background:#f7f8fc;color:#121a3a;border-radius:12px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.06);overflow:hidden}
+.doc .top{background:var(--blue);color:#fff;padding:14px 20px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px}
+.doc .top b{font-family:"Red Hat Display";font-size:16px}
+.doc .body{padding:18px 20px 20px}
+.verdict{border-left:5px solid var(--red);background:#fdecea;padding:12px 14px;border-radius:0 8px 8px 0;margin-bottom:16px}
+.verdict b{display:block;font-family:"Red Hat Display";font-size:17px;margin-bottom:2px}
+.doc table{width:100%;border-collapse:collapse;font-size:14px}
+.doc th{text-align:left;font-weight:700;color:#4a557d;font-size:13px;padding:6px 8px;border-bottom:2px solid #d8ddef}
+.doc td{padding:8px;border-bottom:1px solid #e3e7f4;vertical-align:top}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;white-space:nowrap}
+.t-sup{background:#d6f3f4;color:#0b5f63}.t-con{background:#fbd9d3;color:#9c2513}.t-ins{background:#fbf3c2;color:#6b5d00}.t-nt{background:#e2e6f5;color:#36406a}.t-nv{background:#ece4f6;color:#4d3870}
+.doc .ev{color:#4a557d;font-size:13px}
+.doc .foot{font-size:12px;color:#6b7497;margin-top:12px}
+/* inputs flow */
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.2fr);gap:16px;margin-top:28px;align-items:stretch}
+.flow div{background:var(--panel);border-radius:10px;padding:20px}
+.flow .out{background:var(--yel);color:#0b1433}
+.flow .out p{color:#0b1433}
+.flow p{color:var(--mute);margin:0;font-size:15px}
+.flow h3 span{display:block;font-size:13px;font-weight:500;color:var(--teal);font-family:"Red Hat Text";margin-bottom:4px}
+.flow .out h3 span{color:#3b4fd8}
+@media(max-width:900px){.flow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:520px){.flow{grid-template-columns:minmax(0,1fr)}}
+.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:0 40px;margin-top:24px}
+.checks div{border-top:1px solid var(--line);padding:16px 0}
+.checks p{color:var(--mute);margin:0;font-size:15px}
+.status{display:grid;gap:10px;margin-top:20px}
+.status div{display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.status p{margin:0;color:var(--mute)}
+@media(max-width:600px){.status div{grid-template-columns:minmax(0,1fr);gap:6px}}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+@media(max-width:800px){.two{grid-template-columns:minmax(0,1fr)}}
+.big{font:800 clamp(22px,2.6vw,30px)/1.2 "Red Hat Display";color:var(--yel);margin-bottom:12px}
+ul.plain{padding-left:20px;margin:0}ul.plain li{margin-bottom:8px}
+/* pricing */
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+@media(max-width:860px){.plans{grid-template-columns:minmax(0,1fr)}}
+.plan{background:var(--panel);border-radius:12px;padding:26px;display:flex;flex-direction:column;border:1px solid var(--line)}
+.plan.pick{border:2px solid var(--yel)}
+.plan .price{font:800 44px/1 "Red Hat Display";margin:10px 0 4px}
+.plan .price small{font-size:16px;font-weight:600;color:var(--mute)}
+.plan ul{padding-left:20px;margin:16px 0 22px;flex:1}
+.plan li{margin-bottom:8px;color:var(--mute)}
+.plan .note{font-size:13px;color:var(--teal);font-weight:700;min-height:20px}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{cursor:pointer;font-weight:700;font-size:17px;min-height:30px}
+details p{color:var(--mute);margin:10px 0 0}
+.legal{background:#f7f8fc;color:#1b2244}
+.legal a{color:#2b3cb8}
+.legal h2{color:#0b1433}
+.legal h3{margin-top:28px}
+.legal p,.legal li{max-width:78ch}
+.draft{background:#fbf3c2;color:#4b4100;padding:12px 16px;border-radius:8px;margin-bottom:24px;max-width:78ch}
+.blank{background:#e2e6f5;padding:0 6px;border-radius:4px;font-weight:700}
+.legal .box{border:2px solid #0b1433;border-radius:10px;padding:18px 20px;margin:20px 0;max-width:78ch}
+footer{padding:32px max(5vw,16px);border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer .in{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between}
+</style>
+</head>
+<body>
+
+<nav><div class="in">
+  <a class="logo" href="#top"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="2" y="2" width="22" height="22" rx="5" fill="#3b4fd8"/><path d="M7 14l4 4 8-9" stroke="#f7e463" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>EA Due Diligence</a>
+  <div class="links"><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="terms.html">Terms</a></div>
+  <a class="btn" href="#download">Try one free audit</a>
+</div></nav>
+
+<header class="band" id="top"><div class="in hero">
+  <div>
+    <h1>Check the evidence before you buy an Expert Advisor.</h1>
+    <p class="lead">EA Due Diligence reads an MT5 backtest report, the EA's source code and the seller's own sales claims, then shows you which claims the evidence supports, which it contradicts, and what you still need to ask before you pay.</p>
+    <div class="cta"><a class="btn" href="#download">Download for Windows</a><a class="btn ghost" href="#pricing">See pricing</a></div>
+    <p class="small">One full audit free, no card needed. Runs on your PC. No score to buy, no rating sellers can pay for.</p>
+  </div>
+  <figure class="doc" aria-label="Example of the buyer decision brief">
+    <div class="top"><b>Buyer decision brief</b><span>Example EA · EURUSD H1 · 2 years</span></div>
+    <div class="body">
+      <div class="verdict"><b>Do not buy until the seller answers 3 questions</b>Two key claims are contradicted by the seller's own backtest and code.</div>
+      <table>
+        <thead><tr><th>Seller claim</th><th>Status</th><th>Evidence</th></tr></thead>
+        <tbody>
+          <tr><td>"Max drawdown below 12%"</td><td><span class="tag t-con">Contradicted</span></td><td class="ev">Equity drawdown reached 31.4% in the supplied report</td></tr>
+          <tr><td>"No martingale"</td><td><span class="tag t-con">Contradicted</span></td><td class="ev">Lot size doubles after a loss, source line 214</td></tr>
+          <tr><td>"85% win rate"</td><td><span class="tag t-sup">Supported</span></td><td class="ev">84.9% over 312 trades in the report</td></tr>
+          <tr><td>"Profitable on all pairs"</td><td><span class="tag t-nt">Not tested</span></td><td class="ev">Only EURUSD was backtested</td></tr>
+        </tbody>
+      </table>
+      <p class="foot">Illustrative example, not a real product or result.</p>
+    </div>
+  </figure>
+</div></header>
+
+<section class="band alt" id="how"><div class="in">
+  <h2>Three sources of evidence, one plain answer</h2>
+  <p class="lead">A sales page shows the best screenshot. The audit puts that screenshot next to what the EA actually does and what the full test actually shows.</p>
+  <div class="flow">
+    <div><h3><span>Input</span>MT5 backtest report</h3><p>The HTML or XLSX report from the Strategy Tester, every deal included, not just the summary.</p></div>
+    <div><h3><span>Input</span>EA source code</h3><p>The .mq5 file, if you have it. Checked for martingale, grid, averaging, missing stop-loss and risky lot logic.</p></div>
+    <div><h3><span>Input</span>Seller's claims</h3><p>The product page, PDF or text. Each claim is pulled out with its exact source line.</p></div>
+    <div class="out"><h3><span>Output</span>PDF audit report</h3><p>A one-page buyer brief first, then every finding with the evidence behind it, and the questions to send the seller.</p></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2>What the audit looks for</h2>
+  <div class="checks">
+    <div><h3>Too few trades</h3><p>Whether the sample is large enough to say anything, and how wide the uncertainty is.</p></div>
+    <div><h3>Ignored costs</h3><p>Spread, commission and swap settings in the test, and what happens to the result when costs are realistic.</p></div>
+    <div><h3>Cherry-picked periods</h3><p>Short or oddly chosen test windows, and whether the requested test period matches what actually ran.</p></div>
+    <div><h3>Hidden risk</h3><p>Martingale, grid and averaging behaviour in code and in the trade list, and floating drawdown the balance curve hides.</p></div>
+    <div><h3>Fragile results</h3><p>How much the result depends on a few trades, and whether it survives reordering and resampling.</p></div>
+    <div><h3>Test quality</h3><p>Modelling mode, tick data quality, and settings that make a backtest look better than live trading can be.</p></div>
+  </div>
+</div></section>
+
+<section class="band alt"><div class="in two">
+  <div>
+    <h2>No score. A status for every claim.</h2>
+    <p class="lead">A single number hides why. Each seller claim gets one of five statuses, always with the evidence and where it came from.</p>
+  </div>
+  <div class="status">
+    <div><span><span class="tag t-sup">Supported</span></span><p>The evidence you supplied backs the claim.</p></div>
+    <div><span><span class="tag t-con">Contradicted</span></span><p>The report or the code shows the opposite.</p></div>
+    <div><span><span class="tag t-ins">Insufficient evidence</span></span><p>There is data, but not enough to decide.</p></div>
+    <div><span><span class="tag t-nt">Not tested</span></span><p>Nothing you supplied covers it, such as another pair or period.</p></div>
+    <div><span><span class="tag t-nv">Not verifiable</span></span><p>The claim can't be checked from a backtest or code at all.</p></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="in two">
+  <div>
+    <p class="big">Independent by design.</p>
+    <p>EA sellers can't pay for a better result, a badge or a listing. Every EA goes through the same rules, and the report says what it could and could not check.</p>
+  </div>
+  <div>
+    <p class="big">Your files stay on your PC.</p>
+    <p>The analysis runs locally on Windows. Reports and source code are not uploaded. The app only goes online to fetch a product page if you give it a link.</p>
+  </div>
+</div></section>
+
+<section class="band alt" id="pricing"><div class="in">
+  <h2>Simple pricing</h2>
+  <p class="lead">Start with one full audit for free. Pay only if it helps you decide.</p>
+  <div class="plans">
+    <div class="plan">
+      <h3>Free trial</h3>
+      <div class="price">$0</div>
+      <p class="note">No card, no sign-up</p>
+      <ul><li>One complete audit</li><li>Full PDF report, nothing hidden</li><li>Backtest, code and claims checks</li></ul>
+      <a class="btn ghost" href="#download">Download</a>
+    </div>
+    <div class="plan pick">
+      <h3>30-day pass</h3>
+      <div class="price">$29 <small>one-time</small></div>
+      <p class="note">For checking an EA before you buy it</p>
+      <ul><li>Unlimited audits for 30 days</li><li>Compare several EAs side by side</li><li>Seller question list in every report</li><li>No renewal, no subscription</li></ul>
+      <a class="btn" href="#checkout-soon">Buy 30-day pass</a>
+    </div>
+    <div class="plan">
+      <h3>1-year license</h3>
+      <div class="price">$99 <small>per year</small></div>
+      <p class="note">Early access price</p>
+      <ul><li>Unlimited audits for 12 months</li><li>All updates during the year</li><li>For traders who test EAs often</li><li>Priority email support</li></ul>
+      <a class="btn ghost" href="#checkout-soon">Buy 1-year license</a>
+    </div>
+  </div>
+  <p class="small" style="margin-top:18px">Prices in USD. Sales tax or VAT is added at checkout where required. After payment you receive a license key by email to unlock the app. Refunds within 14 days of purchase (<a href="refund.html">Refund Policy</a>).</p>
+  <p class="small" id="checkout-soon"><b>Checkout is not open yet.</b> Paid licenses go on sale soon; the free trial is available now.</p>
+</div></section>
+
+<section class="band" id="download"><div class="in two">
+  <div>
+    <h2>Get started</h2>
+    <p>Windows 10 or 11, 64-bit. No Python or other software needed. Install, open the app, and add a backtest report.</p>
+    <p><a class="btn" id="dl" href="#download" title="Staging: the installer link is added at launch">Download installer (v0.2.0, 78 MB)</a></p>
+    <p class="small" style="word-break:break-all">SHA-256: <code id="sha">713eefc6883a17176d458df995503b5770bc2028db8c53bd2d612b0101e84ddb</code></p>
+    <p class="small">The installer is not yet code-signed, so Windows SmartScreen may show "Unknown publisher". Choose "More info", then "Run anyway".</p>
+  </div>
+  <div>
+    <h3>What you need for a useful audit</h3>
+    <ul class="plain">
+      <li>The full MT5 Strategy Tester report (HTML or XLSX), not a screenshot</li>
+      <li>The EA's .mq5 source code, if the seller provides it</li>
+      <li>The seller's product page link or description</li>
+      <li>Optional: the account's trade history, exported with the free script that comes with the app, to compare real or demo trading with the backtest</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="band alt" id="faq"><div class="in">
+  <h2>Questions</h2>
+  <details><summary>Does it tell me whether an EA will make money?</summary><p>No. It tells you what the evidence you supplied does and does not show. No tool can predict future returns, and a strong backtest is not a promise of live results.</p></details>
+  <details><summary>Why is there no overall score or grade?</summary><p>A score hides the reason behind it and can be gamed. You get each finding with its evidence, so you can judge what matters for your money.</p></details>
+  <details><summary>I only have a screenshot from the seller.</summary><p>A screenshot can't be audited. Ask the seller for the full Strategy Tester report. If they refuse, that refusal is itself useful information.</p></details>
+  <details><summary>I don't have the source code.</summary><p>The audit still runs on the report and the claims. Claims about the EA's internal logic will be marked not verifiable.</p></details>
+  <details><summary>Does it support MT4?</summary><p>Not yet. MetaTrader 5 reports are supported now.</p></details>
+  <details><summary>Does it connect to my trading account or place trades?</summary><p>No. It never connects to a broker or trading account and never places trades.</p></details>
+  <details><summary>Can EA sellers use it?</summary><p>Yes, with the same license and the same rules as everyone else. A seller can't change how their EA is judged.</p></details>
+</div></section>
+
+<section class="band legal" id="terms"><div class="in">
+  <div class="draft"><b>Draft for review.</b> This text has not been reviewed by a lawyer.</div>
+  <h2>Risk disclaimer</h2>
+  <div class="box" id="disclaimer">
+    <p>EA Due Diligence is an analysis tool. It is not investment advice, financial advice, a trading signal, or a recommendation to buy, sell or hold any Expert Advisor, financial instrument or trading service.</p>
+    <p>Reports describe only the files and information you supply. Backtest results are hypothetical, have inherent limitations and do not reflect real trading costs, execution or market conditions. Past performance, simulated or real, does not guarantee future results.</p>
+    <p>Trading foreign exchange, CFDs and other leveraged products carries a high level of risk and may not be suitable for everyone. You can lose more than your initial deposit. Make your own decisions and consult a licensed financial adviser where appropriate.</p>
+  </div>
+  <p>Read the full <a href="terms.html">Terms of Service</a>, <a href="privacy.html">Privacy Policy</a> and <a href="refund.html">Refund Policy</a>.</p>
+</div></section>
+
+<footer><div class="in">
+  <span>EA Due Diligence · Analysis tool, not investment advice. <a href="#disclaimer">Risk disclaimer</a></span>
+  <span><a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · <a href="refund.html">Refunds</a> · <a href="#faq">FAQ</a></span>
+</div></footer>
+
+</body>
+</html>
